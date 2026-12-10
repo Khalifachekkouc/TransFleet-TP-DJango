@@ -2,30 +2,6 @@
 
 **TransFleet** est une application web Full-Stack moderne conçue pour les entreprises de transport et de logistique au Maroc. Elle permet le suivi géolocalisé des véhicules en temps réel, la gestion des missions interurbaines, le suivi de la consommation de carburant et du kilométrage, ainsi que la planification automatisée des maintenances et des échéances administratives.
 
----
-
-## 📸 Aperçu de l'application (Captures d'écran)
-
-> **💡 Note :** Placez vos captures d'écran dans le dossier `screenshots/` à la racine du projet avec les noms suivants pour qu'elles s'affichent automatiquement :
-
-### 1. Tableau de bord & Carte GPS Interactive (`/dashboard`)
-![Tableau de bord et carte GPS](screenshots/dashboard.png)
-*Suivi en temps réel de la position des véhicules sur la carte du Maroc et statistiques globales de la flotte.*
-
-### 2. Gestion des Missions & Trajets (`/missions`)
-![Gestion des missions](screenshots/missions.png)
-*Planification des trajets entre les villes, affectation des chauffeurs/véhicules et calcul automatique du coût et de la consommation de carburant.*
-
-### 3. Maintenance & Échéances Légales (`/maintenance` & `/vehicles`)
-![Maintenance et véhicules](screenshots/maintenance.png)
-*Alertes automatiques de seuil kilométrique, suivi des pièces de rechange, assurances, visites techniques et vignettes.*
-
-### 4. Portails Multi-Rôles (`/client-portal` & `/portal-technicien`)
-![Portails utilisateurs](screenshots/portals.png)
-*Espaces dédiés pour le Gestionnaire, le Technicien et le Client avec exportation des rapports en PDF.*
-
----
-
 ## ✨ Fonctionnalités Principales
 
 * **🗺️ Suivi Géospatial (GPS Map) :** Visualisation interactive des véhicules et des trajets sur une carte (Leaflet / OpenStreetMap) couvrant les principales villes du Maroc (Casablanca, Tanger, Marrakech, Agadir, Fès, Rabat, Oujda, Tétouan, Laâyoune, Dakhla...).
@@ -41,8 +17,6 @@
   * **Portail Client (`/client-portal`) :** Suivi des expéditions et livraisons en cours.
 * **📄 Export PDF & Personnalisation UI :** Génération de rapports téléchargeables au format PDF (`jsPDF`) et personnalisation dynamique des thèmes de couleurs (`ThemeCustomizer`).
 
----
-
 ## 🛠️ Stack Technique
 
 ### Frontend
@@ -55,17 +29,14 @@
 * **Base de données :** PostgreSQL (Supabase) / SQLite (développement local)
 * **Sécurité & API :** Django CORS Headers, Django Signals
 
----
-
 ## 🚀 Installation et Démarrage
 
 ### 1. Lancer le Backend (Django REST API)
-
 Accédez au dossier `backend` et installez les dépendances :
 
 ```bash
 cd backend
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate  # Sur Linux/Mac (ou venv\Scripts\activate sur Windows)
 pip install -r requirements.txt
 ```
@@ -73,26 +44,23 @@ pip install -r requirements.txt
 Configurez vos variables d'environnement (base de données et `SECRET_KEY`), appliquez les migrations et lancez le serveur :
 
 ```bash
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
+python3 manage.py migrate
+python3 manage.py createsuperuser
+python3 manage.py runserver
 ```
 
 L'API sera accessible sur : `http://127.0.0.1:8000/api/`
 
 ### 2. Lancer le Frontend (Next.js)
-
 Dans un nouveau terminal, accédez au dossier `frontend` :
 
 ```bash
 cd frontend
-npm install
+npm install --legacy-peer-deps
 npm run dev
 ```
 
 L'application sera accessible sur : `http://localhost:3000`
-
----
 
 ## 📂 Architecture du Projet
 
@@ -106,10 +74,8 @@ Transfleet-main/
 │   ├── config/               # Configuration Django & Base de données
 │   └── requirements.txt      # Dépendances Python
 │
-├── frontend/                 # Application Web Next.js
-│   ├── app/                  # Pages (Dashboard, Missions, Vehicles, Portals...)
-│   ├── components/           # Composants UI (GPSMap, Sidebar, StatCard, ThemeCustomizer...)
-│   └── lib/                  # Client API & utilitaires
-│
-└── screenshots/              # Captures d'écran de l'application
+└── frontend/                 # Application Web Next.js
+    ├── app/                  # Pages (Dashboard, Missions, Vehicles, Portals...)
+    ├── components/           # Composants UI (GPSMap, Sidebar, ThemeCustomizer...)
+    └── lib/                  # Client API & utilitaires
 ```
